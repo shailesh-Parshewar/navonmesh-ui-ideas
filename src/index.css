@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, monospace;
+  --font-carto-display: "Cinzel", Georgia, serif;
+  --font-carto-serif: "IM Fell English", Georgia, serif;
+  --font-typewriter: "Special Elite", ui-monospace, monospace;
+  --font-comic-hero: "Bangers", Impact, sans-serif;
+  --font-comic-heading: "Barlow Condensed", Impact, sans-serif;
+  --font-comic-body: "DM Sans", system-ui, sans-serif;
+  --font-desert-display: "Orbitron", system-ui, sans-serif;
+  --font-desert-ui: "Rajdhani", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0b1120;
+  color: #f8fafc;
+  font-family: var(--font-sans);
+}
+
+/* Custom comic-book pointer for Idea 3 */
+.comic-cursor {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M5 3 L25 14 L15 17 L11 27 Z' fill='%23251C2D' transform='translate(2,2)'/%3E%3Cpath d='M5 3 L25 14 L15 17 L11 27 Z' fill='%23FFD35A' stroke='%23251C2D' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 5 3, auto;
+}
+
+.comic-cursor a,
+.comic-cursor button,
+.comic-cursor [role='button'] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34' viewBox='0 0 34 34'%3E%3Cpolygon points='17,2 21,12 31,12 22,19 25,30 17,23 9,30 12,19 3,12 13,12' fill='%23251C2D' transform='translate(2,2)'/%3E%3Cpolygon points='17,2 21,12 31,12 22,19 25,30 17,23 9,30 12,19 3,12 13,12' fill='%23F47735' stroke='%23251C2D' stroke-width='2.5' stroke-linejoin='round'/%3E%3C/svg%3E") 17 16, pointer;
+}
