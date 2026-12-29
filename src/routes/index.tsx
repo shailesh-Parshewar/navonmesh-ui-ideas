@@ -69,6 +69,15 @@ const IDEAS = [
     tags: ['Blender Voxel GLBs', 'Procedural VoxelText', 'GSAP ScrollTrigger'],
     status: 'Ready',
   },
+  {
+    to: '/idea-7' as const,
+    badge: 'IDEA 07 • NEW SUPER MARIO',
+    title: 'Scroll-Scripted Mario World 1-1',
+    description:
+      'Scroll-driven New Super Mario Bros.-styled experience with Super Mario sprites, scripted pipe jumps, ? Mystery Box prize unlock, and Castle Flagpole problem statements.',
+    tags: ['GSAP ScrollTrigger', 'Scripted Mario', 'World 1-1'],
+    status: 'Ready',
+  },
 ]
 
 function IdeasHub() {
@@ -90,6 +99,17 @@ function IdeasHub() {
         <p className="mt-3 max-w-2xl text-base text-slate-300">
           Route-separated prototypes for the 24-hour hackathon website. Pick an idea below to inspect the live layout, interactions, and scroll animations before finalizing in Figma.
         </p>
+
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <Link
+            to="/banners"
+            className="inline-flex items-center gap-2 rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2.5 font-mono text-xs font-bold tracking-wider text-amber-300 transition hover:bg-amber-500/25"
+          >
+            <Sparkles className="h-4 w-4" />
+            VIEW CONCEPT BANNERS (ALL 7 IDEAS)
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
 
         {/* Ideas Grid */}
         <div className="mt-12 grid gap-6 sm:grid-cols-2">

@@ -10,6 +10,7 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as BannersRouteImport } from './routes/banners'
 import { Route as Idea1RouteImport } from './routes/idea-1'
 import { Route as Idea1SkyRouteImport } from './routes/idea-1-sky'
 import { Route as Idea2RouteImport } from './routes/idea-2'
@@ -17,10 +18,16 @@ import { Route as Idea3RouteImport } from './routes/idea-3'
 import { Route as Idea4RouteImport } from './routes/idea-4'
 import { Route as Idea5RouteImport } from './routes/idea-5'
 import { Route as Idea6RouteImport } from './routes/idea-6'
+import { Route as Idea7RouteImport } from './routes/idea-7'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BannersRoute = BannersRouteImport.update({
+  id: '/banners',
+  path: '/banners',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Idea1Route = Idea1RouteImport.update({
@@ -58,9 +65,15 @@ const Idea6Route = Idea6RouteImport.update({
   path: '/idea-6',
   getParentRoute: () => rootRouteImport,
 } as any)
+const Idea7Route = Idea7RouteImport.update({
+  id: '/idea-7',
+  path: '/idea-7',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/banners': typeof BannersRoute
   '/idea-1': typeof Idea1Route
   '/idea-1-sky': typeof Idea1SkyRoute
   '/idea-2': typeof Idea2Route
@@ -68,9 +81,11 @@ export interface FileRoutesByFullPath {
   '/idea-4': typeof Idea4Route
   '/idea-5': typeof Idea5Route
   '/idea-6': typeof Idea6Route
+  '/idea-7': typeof Idea7Route
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/banners': typeof BannersRoute
   '/idea-1': typeof Idea1Route
   '/idea-1-sky': typeof Idea1SkyRoute
   '/idea-2': typeof Idea2Route
@@ -78,10 +93,12 @@ export interface FileRoutesByTo {
   '/idea-4': typeof Idea4Route
   '/idea-5': typeof Idea5Route
   '/idea-6': typeof Idea6Route
+  '/idea-7': typeof Idea7Route
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/banners': typeof BannersRoute
   '/idea-1': typeof Idea1Route
   '/idea-1-sky': typeof Idea1SkyRoute
   '/idea-2': typeof Idea2Route
@@ -89,11 +106,13 @@ export interface FileRoutesById {
   '/idea-4': typeof Idea4Route
   '/idea-5': typeof Idea5Route
   '/idea-6': typeof Idea6Route
+  '/idea-7': typeof Idea7Route
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/banners'
     | '/idea-1'
     | '/idea-1-sky'
     | '/idea-2'
@@ -101,9 +120,11 @@ export interface FileRouteTypes {
     | '/idea-4'
     | '/idea-5'
     | '/idea-6'
+    | '/idea-7'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/banners'
     | '/idea-1'
     | '/idea-1-sky'
     | '/idea-2'
@@ -111,9 +132,11 @@ export interface FileRouteTypes {
     | '/idea-4'
     | '/idea-5'
     | '/idea-6'
+    | '/idea-7'
   id:
     | '__root__'
     | '/'
+    | '/banners'
     | '/idea-1'
     | '/idea-1-sky'
     | '/idea-2'
@@ -121,10 +144,12 @@ export interface FileRouteTypes {
     | '/idea-4'
     | '/idea-5'
     | '/idea-6'
+    | '/idea-7'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  BannersRoute: typeof BannersRoute
   Idea1Route: typeof Idea1Route
   Idea1SkyRoute: typeof Idea1SkyRoute
   Idea2Route: typeof Idea2Route
@@ -132,6 +157,7 @@ export interface RootRouteChildren {
   Idea4Route: typeof Idea4Route
   Idea5Route: typeof Idea5Route
   Idea6Route: typeof Idea6Route
+  Idea7Route: typeof Idea7Route
 }
 
 declare module '@tanstack/react-router' {
@@ -141,6 +167,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/banners': {
+      id: '/banners'
+      path: '/banners'
+      fullPath: '/banners'
+      preLoaderRoute: typeof BannersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/idea-1': {
@@ -192,11 +225,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Idea6RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/idea-7': {
+      id: '/idea-7'
+      path: '/idea-7'
+      fullPath: '/idea-7'
+      preLoaderRoute: typeof Idea7RouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  BannersRoute: BannersRoute,
   Idea1Route: Idea1Route,
   Idea1SkyRoute: Idea1SkyRoute,
   Idea2Route: Idea2Route,
@@ -204,6 +245,7 @@ const rootRouteChildren: RootRouteChildren = {
   Idea4Route: Idea4Route,
   Idea5Route: Idea5Route,
   Idea6Route: Idea6Route,
+  Idea7Route: Idea7Route,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
